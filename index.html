@@ -1,0 +1,1678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The American Civil War — College Lecture Slideshow</title>
+  <style>
+    /* ─── Reset & Base ─────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:    #1a2744;
+      --blue:    #2c4a8c;
+      --gold:    #c8a84b;
+      --cream:   #f5f0e8;
+      --red:     #8b1c1c;
+      --gray:    #6b6b6b;
+      --dark:    #0d1520;
+      --light:   #fdf9f2;
+      --accent:  #d4af37;
+      --trans: 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    html, body {
+      height: 100%;
+      font-family: 'Georgia', 'Times New Roman', serif;
+      background: var(--dark);
+      color: var(--cream);
+      overflow: hidden;
+      user-select: none;
+    }
+
+    /* ─── Presentation Container ───────────────────────────────── */
+    #presentation {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    /* ─── Individual Slides ────────────────────────────────────── */
+    .slide {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 3.5rem 5rem;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateX(60px);
+      transition: opacity var(--trans), transform var(--trans);
+      overflow: hidden;
+    }
+
+    .slide.active {
+      opacity: 1;
+      pointer-events: all;
+      transform: translateX(0);
+    }
+
+    .slide.exit-left {
+      opacity: 0;
+      transform: translateX(-60px);
+      transition: opacity var(--trans), transform var(--trans);
+    }
+
+    /* ─── Slide Backgrounds ────────────────────────────────────── */
+    .bg-title {
+      background: linear-gradient(145deg, #0d1520 0%, #1a2744 45%, #2c1a0d 100%);
+    }
+    .bg-dark-blue {
+      background: linear-gradient(160deg, #0f1e36 0%, #1a2e52 100%);
+    }
+    .bg-dark-red {
+      background: linear-gradient(160deg, #1a0909 0%, #3d1414 100%);
+    }
+    .bg-dark-green {
+      background: linear-gradient(160deg, #0a1a0e 0%, #1a3320 100%);
+    }
+    .bg-sepia {
+      background: linear-gradient(160deg, #1a1208 0%, #2e200e 100%);
+    }
+    .bg-slate {
+      background: linear-gradient(160deg, #101820 0%, #1e2d3d 100%);
+    }
+    .bg-purple {
+      background: linear-gradient(160deg, #160d20 0%, #281a3d 100%);
+    }
+    .bg-dark-gold {
+      background: linear-gradient(160deg, #160f00 0%, #2e2000 100%);
+    }
+
+    /* ─── Decorative overlay ───────────────────────────────────── */
+    .slide::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 20% 20%, rgba(200,168,75,.06) 0%, transparent 55%),
+        radial-gradient(ellipse at 80% 80%, rgba(44,74,140,.08) 0%, transparent 55%);
+      pointer-events: none;
+    }
+
+    /* ─── Top accent bar ───────────────────────────────────────── */
+    .slide-accent-bar {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--red), var(--gold), var(--blue));
+    }
+
+    /* ─── Slide Number Badge ───────────────────────────────────── */
+    .slide-badge {
+      position: absolute;
+      top: 1.2rem; right: 1.8rem;
+      font-family: 'Arial', sans-serif;
+      font-size: .72rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: rgba(200,168,75,.55);
+    }
+
+    /* ─── Typography ───────────────────────────────────────────── */
+    .kicker {
+      font-family: 'Arial', sans-serif;
+      font-size: .8rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: .75rem;
+    }
+
+    h1 {
+      font-size: clamp(2.2rem, 5vw, 4rem);
+      line-height: 1.15;
+      color: var(--cream);
+      text-align: center;
+      text-shadow: 0 2px 20px rgba(0,0,0,.7);
+    }
+
+    h2 {
+      font-size: clamp(1.6rem, 3.5vw, 2.6rem);
+      color: var(--gold);
+      margin-bottom: 1.25rem;
+      text-align: center;
+      text-shadow: 0 1px 12px rgba(0,0,0,.6);
+    }
+
+    h3 {
+      font-size: clamp(1rem, 2vw, 1.4rem);
+      color: var(--accent);
+      margin-bottom: .5rem;
+    }
+
+    p, li {
+      font-size: clamp(.85rem, 1.6vw, 1.05rem);
+      line-height: 1.75;
+      color: #d8d0c0;
+    }
+
+    .subtitle {
+      font-size: clamp(1rem, 2vw, 1.4rem);
+      color: rgba(245,240,232,.7);
+      text-align: center;
+      margin-top: .6rem;
+      font-style: italic;
+    }
+
+    .date-tag {
+      display: inline-block;
+      background: rgba(200,168,75,.2);
+      border: 1px solid rgba(200,168,75,.4);
+      color: var(--gold);
+      font-family: 'Arial', sans-serif;
+      font-size: .78rem;
+      letter-spacing: .1em;
+      padding: .3rem .9rem;
+      border-radius: 20px;
+      margin-bottom: 1.2rem;
+    }
+
+    /* ─── Divider ──────────────────────────────────────────────── */
+    .divider {
+      width: 80px;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      margin: 1rem auto;
+      border: none;
+    }
+
+    /* ─── Content Layouts ──────────────────────────────────────── */
+    .content-grid {
+      display: grid;
+      gap: 1.5rem;
+      width: 100%;
+      max-width: 1100px;
+    }
+
+    .cols-2 { grid-template-columns: 1fr 1fr; }
+    .cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+
+    .card {
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(200,168,75,.2);
+      border-radius: 10px;
+      padding: 1.4rem 1.6rem;
+      position: relative;
+    }
+
+    .card-icon {
+      font-size: 1.8rem;
+      margin-bottom: .6rem;
+      display: block;
+    }
+
+    /* ─── Bullet Lists ─────────────────────────────────────────── */
+    .bullet-list {
+      list-style: none;
+      padding: 0;
+      max-width: 850px;
+      width: 100%;
+    }
+
+    .bullet-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: .7rem;
+      padding: .5rem 0;
+      border-bottom: 1px solid rgba(200,168,75,.1);
+    }
+
+    .bullet-list li:last-child { border-bottom: none; }
+
+    .bullet-list li::before {
+      content: '✦';
+      color: var(--gold);
+      font-size: .7rem;
+      margin-top: .35rem;
+      flex-shrink: 0;
+    }
+
+    /* ─── Quote Block ──────────────────────────────────────────── */
+    .quote-block {
+      max-width: 820px;
+      text-align: center;
+      padding: 2rem 3rem;
+      border-left: 4px solid var(--gold);
+      border-right: 4px solid var(--gold);
+      background: rgba(200,168,75,.06);
+      border-radius: 8px;
+    }
+
+    .quote-text {
+      font-size: clamp(1.1rem, 2.2vw, 1.5rem);
+      font-style: italic;
+      color: var(--cream);
+      line-height: 1.65;
+    }
+
+    .quote-attr {
+      margin-top: .8rem;
+      font-family: 'Arial', sans-serif;
+      font-size: .82rem;
+      letter-spacing: .08em;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+
+    /* ─── Timeline ─────────────────────────────────────────────── */
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      max-width: 900px;
+      width: 100%;
+      position: relative;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 7.5rem;
+      top: 0; bottom: 0;
+      width: 2px;
+      background: linear-gradient(180deg, var(--gold), rgba(200,168,75,.15));
+    }
+
+    .tl-item {
+      display: grid;
+      grid-template-columns: 7rem 1.4rem 1fr;
+      gap: 0 1rem;
+      align-items: start;
+      padding: .55rem 0;
+    }
+
+    .tl-year {
+      text-align: right;
+      font-family: 'Arial', sans-serif;
+      font-size: .85rem;
+      font-weight: 700;
+      color: var(--gold);
+      padding-top: .1rem;
+    }
+
+    .tl-dot {
+      width: 12px; height: 12px;
+      border-radius: 50%;
+      background: var(--gold);
+      border: 2px solid var(--dark);
+      margin-top: .2rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .tl-text { font-size: .9rem; color: #ccc; }
+    .tl-text strong { color: var(--cream); }
+
+    /* ─── Stat Cards ───────────────────────────────────────────── */
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1.2rem;
+      max-width: 1000px;
+      width: 100%;
+    }
+
+    .stat-card {
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(200,168,75,.25);
+      border-radius: 12px;
+      padding: 1.4rem 1rem;
+      text-align: center;
+    }
+
+    .stat-number {
+      font-size: clamp(1.6rem, 3.5vw, 2.6rem);
+      font-weight: bold;
+      color: var(--gold);
+      line-height: 1;
+      font-family: 'Arial', sans-serif;
+    }
+
+    .stat-label {
+      margin-top: .4rem;
+      font-size: .78rem;
+      color: #aaa;
+      font-family: 'Arial', sans-serif;
+      text-transform: uppercase;
+      letter-spacing: .07em;
+    }
+
+    /* ─── Two-column text + visual ─────────────────────────────── */
+    .split-layout {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 3rem;
+      max-width: 1100px;
+      width: 100%;
+      align-items: start;
+    }
+
+    .visual-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    /* ─── Map Box ──────────────────────────────────────────────── */
+    .map-box {
+      background: rgba(255,255,255,.04);
+      border: 1px solid rgba(200,168,75,.2);
+      border-radius: 10px;
+      padding: 1.2rem;
+      text-align: center;
+    }
+
+    .map-svg-wrapper {
+      width: 100%;
+      max-width: 340px;
+      margin: 0 auto;
+    }
+
+    /* ─── Battle Map SVG (simplified USA outline) ──────────────── */
+    .usa-map { width: 100%; height: auto; }
+
+    /* ─── Bar Chart ────────────────────────────────────────────── */
+    .bar-chart { width: 100%; }
+    .bar-row {
+      display: flex;
+      align-items: center;
+      gap: .6rem;
+      margin-bottom: .6rem;
+    }
+    .bar-label {
+      font-size: .75rem;
+      color: #bbb;
+      width: 120px;
+      flex-shrink: 0;
+      text-align: right;
+    }
+    .bar-track {
+      flex: 1;
+      height: 20px;
+      background: rgba(255,255,255,.08);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 4px;
+      transition: width 1s ease;
+    }
+    .bar-value {
+      font-size: .75rem;
+      color: var(--gold);
+      width: 55px;
+      flex-shrink: 0;
+    }
+
+    .bar-union  { background: linear-gradient(90deg, #2c4a8c, #4a70c8); }
+    .bar-confed { background: linear-gradient(90deg, #8b1c1c, #c43030); }
+    .bar-neutral{ background: linear-gradient(90deg, #4a7a4a, #6aaa6a); }
+
+    /* ─── Callout Box ──────────────────────────────────────────── */
+    .callout {
+      background: rgba(200,168,75,.1);
+      border: 1px solid rgba(200,168,75,.3);
+      border-radius: 10px;
+      padding: 1rem 1.4rem;
+    }
+    .callout p { font-size: .88rem; color: #ccc; }
+    .callout strong { color: var(--gold); }
+
+    /* ─── Photo Frame (stylized) ───────────────────────────────── */
+    .portrait-frame {
+      width: 140px; height: 180px;
+      border: 3px solid var(--gold);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(200,168,75,.05);
+      font-size: 4rem;
+      box-shadow: 0 4px 20px rgba(0,0,0,.4), inset 0 0 30px rgba(200,168,75,.05);
+    }
+
+    /* ─── Leader Cards ─────────────────────────────────────────── */
+    .leader-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.4rem;
+      max-width: 1050px;
+      width: 100%;
+    }
+
+    .leader-card {
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(200,168,75,.2);
+      border-radius: 12px;
+      padding: 1.4rem;
+      text-align: center;
+    }
+
+    .leader-icon { font-size: 2.6rem; margin-bottom: .5rem; }
+    .leader-name { font-size: 1rem; color: var(--cream); font-weight: bold; margin-bottom: .2rem; }
+    .leader-role { font-size: .74rem; color: var(--gold); text-transform: uppercase; letter-spacing: .08em; margin-bottom: .6rem; }
+    .leader-desc { font-size: .8rem; color: #bbb; line-height: 1.5; }
+
+    /* ─── Side tag / label ─────────────────────────────────────── */
+    .side-tag {
+      display: inline-block;
+      font-family: 'Arial', sans-serif;
+      font-size: .7rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      padding: .25rem .7rem;
+      border-radius: 4px;
+      margin-bottom: .5rem;
+    }
+    .union-tag  { background: rgba(44,74,140,.4); color: #8ab; border: 1px solid rgba(44,74,140,.5); }
+    .confed-tag { background: rgba(139,28,28,.4); color: #e8a; border: 1px solid rgba(139,28,28,.5); }
+
+    /* ─── Important highlight text ─────────────────────────────── */
+    .highlight { color: var(--gold); }
+    .red-text  { color: #e07070; }
+    .blue-text { color: #7090e0; }
+
+    /* ─── Progress Bar (bottom) ────────────────────────────────── */
+    #progress-bar {
+      position: fixed;
+      bottom: 0; left: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--red), var(--gold), var(--blue));
+      transition: width .4s ease;
+      z-index: 100;
+    }
+
+    /* ─── Navigation Controls ──────────────────────────────────── */
+    #nav-controls {
+      position: fixed;
+      bottom: 1.4rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      z-index: 100;
+    }
+
+    .nav-btn {
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(200,168,75,.3);
+      color: var(--gold);
+      font-size: 1.3rem;
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: background .2s, border-color .2s, transform .15s;
+    }
+
+    .nav-btn:hover {
+      background: rgba(200,168,75,.2);
+      border-color: var(--gold);
+      transform: scale(1.08);
+    }
+
+    .nav-btn:disabled {
+      opacity: .25;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    #slide-counter {
+      font-family: 'Arial', sans-serif;
+      font-size: .82rem;
+      letter-spacing: .1em;
+      color: rgba(200,168,75,.7);
+      min-width: 60px;
+      text-align: center;
+    }
+
+    /* ─── Overview / TOC toggle ────────────────────────────────── */
+    #overview-btn {
+      position: fixed;
+      top: 1rem; left: 1rem;
+      background: rgba(255,255,255,.07);
+      border: 1px solid rgba(200,168,75,.3);
+      color: var(--gold);
+      font-family: 'Arial', sans-serif;
+      font-size: .72rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      padding: .45rem 1rem;
+      border-radius: 6px;
+      cursor: pointer;
+      z-index: 200;
+      transition: background .2s;
+    }
+    #overview-btn:hover { background: rgba(200,168,75,.15); }
+
+    /* ─── Overview Panel ───────────────────────────────────────── */
+    #overview-panel {
+      position: fixed;
+      inset: 0;
+      background: rgba(10,14,22,.97);
+      z-index: 150;
+      display: none;
+      flex-direction: column;
+      padding: 2.5rem 3rem;
+      overflow-y: auto;
+    }
+
+    #overview-panel.open { display: flex; }
+
+    #overview-panel h2 {
+      color: var(--gold);
+      font-size: 1.5rem;
+      margin-bottom: 1.5rem;
+      text-align: left;
+    }
+
+    #toc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: .8rem;
+    }
+
+    .toc-item {
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(200,168,75,.15);
+      border-radius: 8px;
+      padding: .8rem 1rem;
+      cursor: pointer;
+      transition: background .2s, border-color .2s;
+      display: flex;
+      align-items: center;
+      gap: .7rem;
+    }
+
+    .toc-item:hover {
+      background: rgba(200,168,75,.12);
+      border-color: rgba(200,168,75,.5);
+    }
+
+    .toc-num {
+      font-family: 'Arial', sans-serif;
+      font-size: .72rem;
+      color: var(--gold);
+      width: 1.6rem;
+      flex-shrink: 0;
+    }
+
+    .toc-title { font-size: .88rem; color: #ccc; }
+
+    #overview-close {
+      position: absolute;
+      top: 1.2rem; right: 1.5rem;
+      background: none;
+      border: none;
+      color: var(--gold);
+      font-size: 1.6rem;
+      cursor: pointer;
+    }
+
+    /* ─── Keyboard hint ────────────────────────────────────────── */
+    #keyboard-hint {
+      position: fixed;
+      bottom: 1.4rem;
+      right: 1.5rem;
+      font-family: 'Arial', sans-serif;
+      font-size: .68rem;
+      color: rgba(200,168,75,.35);
+      letter-spacing: .06em;
+    }
+
+    /* ─── Responsive ───────────────────────────────────────────── */
+    @media (max-width: 900px) {
+      .slide { padding: 2.5rem 2rem; }
+      .cols-2, .cols-3, .split-layout { grid-template-columns: 1fr; }
+      .timeline::before { left: 5.5rem; }
+      .tl-item { grid-template-columns: 5rem 1.2rem 1fr; }
+    }
+
+    @media (max-width: 600px) {
+      .slide { padding: 2rem 1.2rem; }
+      h1 { font-size: 1.8rem; }
+      h2 { font-size: 1.4rem; }
+    }
+  </style>
+</head>
+<body>
+
+<button id="overview-btn" aria-label="Open slide overview">☰ Overview</button>
+
+<div id="overview-panel" role="dialog" aria-modal="true" aria-label="Slide overview">
+  <button id="overview-close" aria-label="Close overview">✕</button>
+  <h2>Lecture Overview</h2>
+  <div id="toc-grid"></div>
+</div>
+
+<div id="presentation" role="main">
+
+  <!-- ══════════════ SLIDE 1 — Title ══════════════ -->
+  <section class="slide bg-title active" data-index="0">
+    <div class="slide-accent-bar"></div>
+    <div class="slide-badge">Slide 1 / 20</div>
+    <div class="kicker">College History Lecture Series</div>
+    <h1>The American Civil War</h1>
+    <hr class="divider">
+    <p class="subtitle">1861 – 1865 &nbsp;·&nbsp; A Nation Divided, A Nation Reborn</p>
+    <div style="margin-top:2rem; display:flex; gap:3rem; justify-content:center; flex-wrap:wrap;">
+      <div class="stat-card" style="min-width:140px;">
+        <div class="stat-number">4</div>
+        <div class="stat-label">Years of War</div>
+      </div>
+      <div class="stat-card" style="min-width:140px;">
+        <div class="stat-number">23</div>
+        <div class="stat-label">Union States</div>
+      </div>
+      <div class="stat-card" style="min-width:140px;">
+        <div class="stat-number">11</div>
+        <div class="stat-label">Confederate States</div>
+      </div>
+      <div class="stat-card" style="min-width:140px;">
+        <div class="stat-number">620K+</div>
+        <div class="stat-label">Estimated Deaths</div>
+      </div>
+    </div>
+    <p style="margin-top:2rem; color:rgba(200,168,75,.5); font-family:Arial,sans-serif; font-size:.75rem; letter-spacing:.08em;">
+      Use ← → Arrow Keys &nbsp;|&nbsp; Click Arrows Below &nbsp;|&nbsp; Press F for Fullscreen
+    </p>
+  </section>
+
+  <!-- ══════════════ SLIDE 2 — Course Overview ══════════════ -->
+  <section class="slide bg-dark-blue" data-index="1">
+    <div class="slide-accent-bar"></div>
+    <div class="slide-badge">Slide 2 / 20</div>
+    <div class="kicker">Today's Lecture</div>
+    <h2>What We Will Cover</h2>
+    <div class="content-grid cols-2" style="max-width:1000px;">
+      <div class="card">
+        <span class="card-icon">🏛️</span>
+        <h3>Roots of Conflict</h3>
+        <p>Economic divergence, the institution of slavery, political tensions, and the road to secession.</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">⚔️</span>
+        <h3>The War Itself</h3>
+        <p>Major campaigns, turning-point battles, military strategies, and the human cost of combat.</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">📜</span>
+        <h3>Emancipation</h3>
+        <p>Lincoln's Emancipation Proclamation, the role of African Americans, and the fight for freedom.</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">🌅</span>
+        <h3>Aftermath &amp; Legacy</h3>
+        <p>Reconstruction, the war's enduring impact on American society, politics, and identity.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════ SLIDE 3 — Background & Causes ══════════════ -->
+  <section class="slide bg-sepia" data-index="2">
+    <div class="slide-accent-bar"></div>
+    <div class="slide-badge">Slide 3 / 20</div>
+    <div class="kicker">Origins</div>
+    <h2>A House Divided — Background &amp; Causes</h2>
+    <div class="split-layout">
+      <ul class="bullet-list">
+        <li><strong>Economic Divergence:</strong> The industrialized North vs. the agricultural slave-economy South created fundamentally different societies with opposing political interests.</li>
+        <li><strong>States' Rights:</strong> Southern states argued the federal government could not restrict slavery in new territories — a core constitutional dispute.</li>
+        <li><strong>The Abolitionist Movement:</strong> Northern moral opposition to slavery grew through the 1840s–50s, intensified by figures like Frederick Douglass and Harriet Beecher Stowe's <em>Uncle Tom's Cabin</em> (1852).</li>
+        <li><strong>Territorial Expansion:</strong> Every new western territory became a battleground over whether slavery would expand, destabilizing the political balance.</li>
+        <li><strong>Political Fracture:</strong> The Whig Party collapsed; the new Republican Party (founded 1854) explicitly opposed slavery's expansion.</li>
+      </ul>
+      <div class="visual-panel">
+        <div class="callout">
+          <strong>Key Quote</strong>
+          <p>"A house divided against itself cannot stand. I believe this government cannot endure, permanently, half slave and half free."</p>
+          <p style="margin-top:.5rem; color:var(--gold); font-size:.78rem;">— Abraham Lincoln, 1858</p>
+        </div>
+        <div class="bar-chart" style="margin-top:1rem;">
+          <div style="font-size:.78rem; color:var(--gold); margin-bottom:.6rem; text-transform:uppercase; letter-spacing:.08em;">1860 Economy (Relative)</div>
+          <div class="bar-row">
+            <span class="bar-label">Northern Industry</span>
+            <div class="bar-track"><div class="bar-fill bar-union" style="width:82%"></div></div>
+            <span class="bar-value">82%</span>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label">Southern Industry</span>
+            <div class="bar-track"><div class="bar-fill bar-confed" style="width:18%"></div></div>
+            <span class="bar-value">18%</span>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label">Cotton Exports</span>
+            <div class="bar-track"><div class="bar-fill bar-neutral" style="width:75%"></div></div>
+            <span class="bar-value">75%</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════ SLIDE 4 — Slavery ══════════════ -->
+  <section class="slide bg-dark-red" data-index="3">
+    <div class="slide-accent-bar"></div>
+    <div class="slide-badge">Slide 4 / 20</div>
+    <div class="kicker">The Central Issue</div>
+    <h2>The Institution of Slavery</h2>
+    <div class="content-grid cols-3" style="max-width:1050px;">
+      <div class="card">
+        <span class="card-icon">⛓️</span>
+        <h3>Scale</h3>
+        <p>By 1860, roughly <strong class="highlight">4 million enslaved people</strong> lived in the South — approximately one-third of the region's population.</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">🌾</span>
+        <h3>Economics</h3>
+        <p>Cotton, tobacco, rice, and sugar plantations depended entirely on enslaved labor. Southern wealth was inseparable from slavery.</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">📖</span>
+        <h3>Resistance &amp; Culture</h3>
+        <p>Enslaved people resisted through rebellion (Nat Turner, 1831), escape (Underground Railroad), and rich oral, spiritual, and cultural traditions.</p>
+      </div>
+    </div>
+    <div style="margin-top:1.8rem; max-width:800px;">
+      <div class="callout">
+        <strong>Critical Point for Lecture Discussion:</strong>
+        <p>While multiple tensions contributed to sectional conflict, historians widely agree that <strong>slavery was the central, foundational cause</strong> of the Civil War. Confederate Vice President Alexander Stephens stated explicitly that slavery was the "cornerstone" of the Confederacy (1861).</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════ SLIDE 5 — Road to Secession ══════════════ -->
+  <section class="slide bg-dark-blue" data-index="4">
+    <div class="slide-accent-bar"></div>
+    <div class="slide-badge">Slide 5 / 20</div>
+    <div class="kicker">1850s</div>
+    <h2>The Road to Secession</h2>
+    <div class="timeline">
+      <div class="tl-item">
+        <span class="tl-year">1850</span>
+        <div class="tl-dot"></div>
+        <span class="tl-text"><strong>Compromise of 1850</strong> — California enters as free state; Fugitive Slave Act strengthened</span>
+      </div>
+      <div class="tl-item">
+        <span class="tl-year">1852</span>
+        <div class="tl-dot"></div>
+        <span class="tl-text"><strong>Uncle Tom's Cabin</strong> published — sells 300,000 copies in its first year; galvanizes Northern opinion</span>
+      </div>
+      <div class="tl-item">
+        <span class="tl-year">1854</span>
+        <div class="tl-dot"></div>
+        <span class="tl-text"><strong>Kansas-Nebraska Act</strong> — popular sovereignty in new territories inflames conflict; "Bleeding Kansas" erupts</span>
+      </div>
+      <div class="tl-item">
+        <span class="tl-year">1857</span>
+        <div class="tl-dot"></div>
+        <span class="tl-text"><strong>Dred Scott Decision</strong> — Supreme Court rules enslaved people are property, not citizens; shocks the North</span>
+      </div>
+      <div class="tl-item">
+        <span class="tl-year">1859</span>
+        <div class="tl-dot"></div>
+        <span class="tl-text"><strong>John Brown's Raid</strong> on Harper's Ferry — abolitionist insurrection attempt deepens Southern fears</span>
+      </div>
+      <div class="tl-item">
+        <span class="tl-year">Nov 1860</span>
+        <div class="tl-dot"></div>
+        <span class="tl-text"><strong>Lincoln Elected</strong> — wins with zero Southern electoral votes; South Carolina secedes within weeks</span>
+      </div>
+      <div class="tl-item">
+        <span class="tl-year">Feb 1861</span>
+        <div class="tl-dot"></div>
+        <span class="tl-text"><strong>Confederate States of America formed</strong> — Jefferson Davis inaugurated as President</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════ SLIDE 6 — Key Leaders ══════════════ -->
+  <section class="slide bg-slate" data-index="5">
+    <div class="slide-accent-bar"></div>
+    <div class="slide-badge">Slide 6 / 20</div>
+    <div class="kicker">Leadership</div>
+    <h2>Key Figures of the War</h2>
+    <div class="leader-grid">
+      <div class="leader-card">
+        <div class="union-tag">Union</div>
+        <div class="leader-icon">🎩</div>
+        <div class="leader-name">Abraham Lincoln</div>
+        <div class="leader-role">U.S. President (1861–65)</div>
+        <div class="leader-desc">Guided the nation through its greatest crisis; issued the Emancipation Proclamation; preserved the Union.</div>
+      </div>
+      <div class="leader-card">
+        <div class="union-tag">Union</div>
+        <div class="leader-icon">⭐</div>
+        <div class="leader-name">Ulysses S. Grant</div>
+        <div class="leader-role">General-in-Chief</div>
+        <div class="leader-desc">Aggressive strategy of attrition; victories at Vicksburg and the Overland Campaign ended Confederate resistance.</div>
+      </div>
+      <div class="leader-card">
+        <div class="union-tag">Union</div>
+        <div class="leader-icon">🔥</div>
+        <div class="leader-name">William T. Sherman</div>
+        <div class="leader-role">Army Commander</div>
+        <div class="leader-desc">Pioneered "total war"; March to the Sea devastated Confederate infrastructure and civilian morale.</div>
+      </div>
+      <div class="leader-card">
+        <div class="confed-tag">Confederate</div>
+        <div class="leader-icon">🎖️</div>
+        <div class="leader-name">Robert E. Lee</div>
+        <div class="leader-role">General, Army of N. Virginia</div>
+        <div class="leader-desc">Brilliant tactician; won major battles despite massive resource disadvantage; surrendered at Appomattox 1865.</div>
+      </div>
+      <div class="leader-card">
+        <div class="confed-tag">Confederate</div>
+        <div class="leader-icon">🏛️</div>
+        <div class="leader-name">Jefferson Davis</div>
+        <div class="leader-role">Confederate President</div>
+        <div class="leader-desc">Former U.S. Senator from Mississippi; struggled to unify the Confederacy's decentralized political culture.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════ SLIDE 7 — Fort Sumter ══════════════ -->
+  <section class="slide bg-dark-red" data-index="6">
+    <div class="slide-accent-bar"></div>
+    <div class="slide-badge">Slide 7 / 20</div>
+    <div class="date-tag">April 12–14, 1861</div>
+    <div class="kicker">The War Begins</div>
+    <h2>Fort Sumter — The First Shots</h2>
+    <div class="split-layout">
+      <ul class="bullet-list">
+        <li>Confederate forces under P.G.T. Beauregard <strong>bombarded Fort Sumter</strong>, a Union garrison in Charleston Harbor, South Carolina.</li>
+        <li>After 34 hours of shelling, Union Major Robert Anderson surrendered — <strong>no soldiers died in combat</strong> during the battle itself.</li>
+        <li>Lincoln called for <strong>75,000 volunteers</strong> to suppress the rebellion; four more Southern states seceded in response.</li>
+        <li>Both North and South expected a short war — <strong>"Over by Christmas"</strong> was a common belief on both sides.</li>
+        <li>The attack unified Northern opinion and transformed a political dispute into an open armed conflict.</li>
+      </ul>
+      <div class="visual-panel">
+        <div class="map-box">
+          <!-- Stylized Fort Sumter diagram -->
+          <svg viewBox="0 0 260 200" class="usa-map" aria-label="Map of Charleston Harbor showing Fort Sumter">
+            <!-- Water -->
+            <rect width="260" height="200" fill="#1a2e4a"/>
+            <!-- Shore -->
+            <path d="M0,80 Q40,60 80,70 L80,200 L0,200 Z" fill="#2e200e" stroke="none"/>
+            <path d="M180,90 Q220,70 260,80 L260,200 L180,200 Z" fill="#2e200e" stroke="none"/>
+            <path d="M0,180 Q130,160 260,180 L260,200 L0,200 Z" fill="#2e200e"/>
+            <!-- Fort Sumter island -->
+            <ellipse cx="130" cy="110" rx="36" ry="26" fill="#3d2e1a" stroke="#c8a84b" stroke-width="1.5"/>
+            <polygon points="130,90 150,115 130,130 110,115" fill="none" stroke="#c8a84b" stroke-width="1.2"/>
+            <text x="130" y="113" text-anchor="middle" fill="#c8a84b" font-size="7" font-family="Arial">FORT SUMTER</text>
+            <!-- Cannon fire arcs -->
+            <path d="M55,75 Q90,40 114,95" fill="none" stroke="#e07070" stroke-width="1.5" stroke-dasharray="4,3" opacity=".8"/>
+            <path d="M205,85 Q170,40 146,95" fill="none" stroke="#e07070" stroke-width="1.5" stroke-dasharray="4,3" opacity=".8"/>
+            <!-- Labels -->
+            <text x="30" y="72" fill="#c8a84b" font-size="7" font-family="Arial">Confederate</text>
+            <text x="30" y="81" fill="#c8a84b" font-size="7" font-family="Arial">Battery</text>
+            <text x="185" y="80" fill="#c8a84b" font-size="7" font-family="Arial">Fort</text>
+            <text x="185" y="89" fill="#c8a84b" font-size="7" font-family="Arial">Moultrie</text>
+            <text x="90" y="175" fill="#aaa" font-size="7" font-family="Arial">Charleston Harbor, SC</text>
+          </svg>
+        </div>
+        <div class="callout">
+          <strong>Significance:</strong>
+          <p>Fort Sumter transformed the secession crisis into outright war and forced border states to choose sides.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════ SLIDE 8 — Both Sides Mobilize ══════════════ -->
+  <section class="slide bg-dark-blue" data-index="7">
+    <div class="slide-accent-bar"></div>
+    <div class="slide-badge">Slide 8 / 20</div>
+    <div class="kicker">1861</div>
+    <h2>Mobilization — Both Sides Prepare for War</h2>
+    <div class="content-grid cols-2" style="max-width:1050px;">
+      <div class="card">
+        <div class="union-tag">The Union (North)</div>
+        <ul class="bullet-list" style="margin-top:.5rem;">
+          <li>Population: ~22 million</li>
+          <li>90% of the nation's industrial capacity</li>
+          <li>Extensive railroad network (21,000+ miles)</li>
+          <li>Established U.S. Navy and financial system</li>
+          <li>Goal: <strong class="highlight">Preserve the Union</strong></li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="confed-tag">The Confederacy (South)</div>
+        <ul class="bullet-list" style="margin-top:.5rem;">
+          <li>Population: ~9 million (3.5M enslaved)</li>
+          <li>Strong military tradition and officer corps</li>
+          <li>Fighting a <em>defensive</em> war on home terrain</li>
+          <li>Hoped for European intervention (Britain, France)</li>
+          <li>Goal: <strong class="red-text">Independence &amp; Preservation of Slavery</strong></li>
+        </ul>
+      </div>
+    </div>
+    <div style="margin-top:1.5rem; max-width:900px; width:100%;">
+      <div class="callout">
+        <strong>First Battle of Bull Run (July 21, 1861):</strong>
+        <p>Expecting a quick Union victory, civilians picnicked nearby to watch. Confederate forces routed Union troops — both sides realized this would be a long, brutal war.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════ SLIDE 9 — War in the West ══════════════ -->
+  <section class="slide bg-dark-green" data-index="8">
+    <div class="slide-accent-bar"></div>
+    <div class="slide-badge">Slide 9 / 20</div>
+    <div class="kicker">1862 Western Theater</div>
+    <h2>The War in the West</h2>
+    <div class="split-layout">
+      <ul class="bullet-list">
+        <li><strong>Ulysses S. Grant</strong> emerged as the Union's most aggressive commander, capturing Forts Henry and Donelson (Feb 1862).</li>
+        <li><strong>Battle of Shiloh (April 1862):</strong> Two days of brutal fighting in Tennessee — 23,000 combined casualties; shocked both nations.</li>
+        <li><strong>The Mississippi River</strong> was the strategic spine of the Confederacy — controlling it would split the South in two.</li>
+        <li><strong>New Orleans Captured (April 1862):</strong> Admiral Farragut's fleet took the South's largest city, cutting off crucial supply routes.</li>
+        <li>Western campaigns demonstrated the Union's strategic goal: <strong>the Anaconda Plan</strong> — blockading Southern ports and controlling the Mississippi.</li>
+      </ul>
+      <div class="visual-panel">
+        <!-- Anaconda Plan Map -->
+        <div class="map-box">
+          <svg viewBox="0 0 260 220" class="usa-map" aria-label="Map showing the Anaconda Plan strategy">
+            <!-- Background -->
+            <rect width="260" height="220" fill="#1a2e4a"/>
+            <!-- USA outline (very simplified) -->
+            <path d="M20,50 L240,50 L240,170 L20,170 Z" fill="#2a3a2a" stroke="#4a6a4a" stroke-width="1"/>
+            <!-- Mississippi River -->
+            <path d="M130,50 Q125,100 128,140 Q130,155 125,170" fill="none" stroke="#4a90d0" stroke-width="3" opacity=".7"/>
+            <text x="133" y="120" fill="#4a90d0" font-size="6" font-family="Arial" transform="rotate(-5,133,120)">Mississippi R.</text>
+            <!-- Confederate States highlight -->
+            <path d="M75,100 L220,100 L220,170 L75,170 Z" fill="rgba(139,28,28,.3)" stroke="#8b1c1c" stroke-width="1"/>
+            <!-- Anaconda arrows - naval blockade -->
+            <path d="M30,100 Q20,85 30,65 Q50,52 80,51" fill="none" stroke="#c8a84b" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#arrow)"/>
+            <path d="M220,160 Q235,145 238,120 Q235,95 220,80" fill="none" stroke="#c8a84b" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#arrow)"/>
+            <defs>
+              <marker id="arrow" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto">
+                <path d="M0,0 L0,6 L6,3 Z" fill="#c8a84b"/>
+              </marker>
+            </defs>
+            <!-- Labels -->
+            <text x="100" y="130" fill="#e8a0a0" font-size="8" font-family="Arial" text-anchor="middle">Confederate</text>
+            <text x="100" y="140" fill="#e8a0a0" font-size="8" font-family="Arial" text-anchor="middle">States</text>
+            <text x="130" y="45" fill="#aaeedd" font-size="7" font-family="Arial" text-anchor="middle">Union States</text>
+            <text x="22" y="145" fill="#c8a84b" font-size="6.5" font-family="Arial">Naval</text>
+            <text x="22" y="153" fill="#c8a84b" font-size="6.5" font-family="Arial">Blockade</text>
+          </svg>
+          <p style="font-size:.7rem; color:#888; margin-top:.4rem;">The Anaconda Plan</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════ SLIDE 10 — Antietam ══════════════ -->
+  <section class="slide bg-dark-red" data-index="9">
+    <div class="slide-accent-bar"></div>
+    <div class="slide-badge">Slide 10 / 20</div>
+    <div class="date-tag">September 17, 1862</div>
+    <div class="kicker">Turning Point</div>
+    <h2>Battle of Antietam — The Bloodiest Day</h2>
+    <div class="split-layout">
+      <ul class="bullet-list">
+        <li>Lee's first invasion of the North, Maryland — seeking a decisive victory on Union soil to win European recognition.</li>
+        <li>Union General McClellan intercepted Lee's battle plans (Special Orders No. 191 — found wrapped around cigars).</li>
+        <li><strong>22,717 casualties in a single day</strong> — the bloodiest day in American military history.</li>
+        <li>Tactically inconclusive — Lee retreated to Virginia; McClellan failed to pursue aggressively.</li>
+        <li>Strategically decisive: <strong>Britain and France declined to intervene</strong> on the Confederacy's behalf.</li>
+        <li>Lincoln used the Union's qualified victory as the moment to announce the <strong>Emancipation Proclamation</strong>.</li>
+      </ul>
+      <div class="visual-panel">
+        <div class="stat-card" style="margin-bottom:1rem;">
+          <div class="stat-number">22,717</div>
+          <div class="stat-label">Casualties — Sept 17, 1862</div>
+        </div>
+        <div class="bar-chart">
+          <div class="bar-row">
+            <span class="bar-label">Union Casualties</span>
+            <div class="bar-track"><div class="bar-fill bar-union" style="width:54%"></div></div>
+            <span class="bar-value">12,410</span>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label">Confederate Cas.</span>
+            <div class="bar-track"><div class="bar-fill bar-confed" style="width:46%"></div></div>
+            <span class="bar-value">10,316</span>
+          </div>
+        </div>
+        <div class="callout" style="margin-top:1rem;">
+          <strong>The "Cornfield"</strong>
+          <p>Ownership of a 24-acre cornfield changed hands 15 times during the battle. Nearly every stalk was cut down by gunfire.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════ SLIDE 11 — Emancipation Proclamation ══════════════ -->
+  <section class="slide bg-dark-gold" data-index="10">
+    <div class="slide-accent-bar"></div>
+    <div class="slide-badge">Slide 11 / 20</div>
+    <div class="date-tag">January 1, 1863</div>
+    <div class="kicker">A New Birth of Freedom</div>
+    <h2>The Emancipation Proclamation</h2>
+    <div class="split-layout">
+      <div>
+        <ul class="bullet-list">
+          <li>Declared all enslaved people in Confederate states <strong>"forever free"</strong> — effective January 1, 1863.</li>
+          <li>A <em>war measure</em> under Lincoln's executive war powers — it <strong>did not apply</strong> to border states or Union-controlled areas.</li>
+          <li>Transformed the war's <strong>moral character</strong>: now explicitly a war against slavery, not merely for Union preservation.</li>
+          <li>Prevented British and French intervention — their populations refused to support a pro-slavery cause.</li>
+          <li>Authorized the enlistment of African American soldiers in the Union Army — over <strong>180,000 would serve</strong>.</li>
+          <li>Paved the way for the <strong>13th Amendment</strong> (1865), which permanently abolished slavery throughout the United States.</li>
+        </ul>
+      </div>
+      <div class="visual-panel">
+        <div class="quote-block" style="text-align:left; border-left:4px solid var(--gold); border-right:none;">
+          <p class="quote-text">"That on the first day of January, in the year of our Lord one thousand eight hundred and sixty-three, all persons held as slaves within any State... in rebellion against the United States, shall be then, thenceforward, and <em>forever free</em>."</p>
+          <p class="quote-attr">— Emancipation Proclamation, January 1, 1863</p>
+        </div>
+        <div class="callout" style="margin-top:1rem;">
+          <strong>Historical Debate:</strong>
+          <p>Was Lincoln always a committed abolitionist, or did pragmatism drive emancipation? The answer is complex — Lincoln's views evolved significantly during the war.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════ SLIDE 12 — USCT ══════════════ -->
+  <section class="slide bg-slate" data-index="11">
+    <div class="slide-accent-bar"></div>
+    <div class="slide-badge">Slide 12 / 20</div>
+    <div class="kicker">African Americans &amp; the War</div>
+    <h2>The Fight for Freedom — United States Colored Troops</h2>
+    <div class="content-grid cols-2" style="max-width:1050px;">
+      <div>
+        <ul class="bullet-list">
+          <li><strong>180,000+</strong> African Americans served in the Union Army; <strong>19,000+</strong> in the Navy.</li>
+          <li>USCT soldiers faced <strong>unequal pay</strong> (until June 1864), inferior equipment, and no prisoner-of-war protections.</li>
+          <li><strong>Battle of Fort Wagner (July 1863):</strong> The 54th Massachusetts Infantry's charge demonstrated African American soldiers' courage and skill under fire.</li>
+          <li>Approximately <strong>40,000 African American soldiers died</strong> — disproportionately from disease and executions rather than combat.</li>
+          <li>The Confederacy refused to exchange Black POWs — Fort Pillow Massacre (April 1864) shocked the nation.</li>
+          <li>For enslaved people, the war was always about freedom — <strong>500,000+ self-liberated</strong> by fleeing to Union lines.</li>
+        </ul>
+      </div>
+      <div class="visual-panel">
+        <div class="stat-grid">
+          <div class="stat-card">
+            <div class="stat-number">180K+</div>
+            <div class="stat-label">USCT Soldiers</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">166</div>
+            <div class="stat-label">USCT Regiments</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">16</div>
+            <div class="stat-label">Medal of Honor Recipients</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">500K+</div>
+            <div class="stat-label">Self-Liberated</div>
+          </div>
+        </div>
+        <div class="callout" style="margin-top:1rem;">
+          <strong>Frederick Douglass:</strong>
+          <p>"Once let the Black man get upon his person the brass letter U.S., let him get an eagle on his button... and there is no power on earth which can deny that he has earned the right to citizenship."</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════ SLIDE 13 — Gettysburg ══════════════ -->
+  <section class="slide bg-dark-blue" data-index="12">
+    <div class="slide-accent-bar"></div>
+    <div class="slide-badge">Slide 13 / 20</div>
+    <div class="date-tag">July 1–3, 1863</div>
+    <div class="kicker">High Water Mark</div>
+    <h2>Battle of Gettysburg — The Turning Point</h2>
+    <div class="split-layout">
+      <ul class="bullet-list">
+        <li>Lee's second invasion of the North — seeking a knockout blow that would end Northern war willingness.</li>
+        <li>Three days of fighting across 25 square miles of Pennsylvania farmland — <strong>51,000 combined casualties</strong>.</li>
+        <li><strong>Little Round Top (Day 2):</strong> Col. Joshua Chamberlain's 20th Maine held the Union flank in a desperate bayonet charge.</li>
+        <li><strong>Pickett's Charge (Day 3):</strong> 12,000 Confederate troops marched across open ground into devastating Union fire — <strong>50% casualties</strong> in under an hour.</li>
+        <li>Lee retreated permanently into Virginia — the Confederacy never again launched a major offensive into the North.</li>
+        <li><strong>Same day (July 4):</strong> Grant accepted Vicksburg's surrender — the Union controlled the entire Mississippi River.</li>
+      </ul>
+      <div class="visual-panel">
+        <div class="map-box">
+          <svg viewBox="0 0 260 200" class="usa-map" aria-label="Simplified map of Gettysburg battlefield">
+            <rect width="260" height="200" fill="#1a2e1a"/>
+            <!-- Terrain -->
+            <ellipse cx="130" cy="80" rx="90" ry="40" fill="#2a3a2a" stroke="#4a6a4a" stroke-width="1"/>
+            <!-- Cemetery Ridge (Union) -->
+            <line x1="120" y1="50" x2="120" y2="150" stroke="#4a70c8" stroke-width="3" stroke-linecap="round"/>
+            <text x="62" y="100" fill="#4a70c8" font-size="7" font-family="Arial" text-anchor="middle">Cemetery</text>
+            <text x="62" y="109" fill="#4a70c8" font-size="7" font-family="Arial" text-anchor="middle">Ridge</text>
+            <!-- Seminary Ridge (Confederate) -->
+            <line x1="170" y1="45" x2="170" y2="155" stroke="#c43030" stroke-width="3" stroke-linecap="round"/>
+            <text x="210" y="100" fill="#c43030" font-size="7" font-family="Arial" text-anchor="middle">Seminary</text>
+            <text x="210" y="109" fill="#c43030" font-size="7" font-family="Arial" text-anchor="middle">Ridge</text>
+            <!-- Pickett's Charge arrow -->
+            <path d="M168,100 L124,100" fill="none" stroke="#e8d060" stroke-width="2" marker-end="url(#arrow2)"/>
+            <defs>
+              <marker id="arrow2" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+                <path d="M0,0 L0,6 L6,3 Z" fill="#e8d060"/>
+              </marker>
+            </defs>
+            <text x="145" y="93" fill="#e8d060" font-size="6.5" font-family="Arial" text-anchor="middle">Pickett's</text>
+            <text x="145" y="101" fill="#e8d060" font-size="6.5" font-family="Arial" text-anchor="middle">Charge</text>
+            <!-- Little Round Top -->
+            <ellipse cx="100" cy="155" rx="18" ry="12" fill="#3d5a3d" stroke="#6a9a6a" stroke-width="1"/>
+            <text x="100" y="158" fill="#c8a84b" font-size="5.5" font-family="Arial" text-anchor="middle">Little Round Top</text>
+            <!-- Town -->
+            <rect x="118" y="38" width="12" height="8" fill="#555" stroke="#888" stroke-width=".5"/>
+            <text x="124" y="34" fill="#aaa" font-size="6" font-family="Arial" text-anchor="middle">Gettysburg</text>
+          </svg>
+        </div>
+        <div class="callout">
+          <strong>Gettysburg Address (Nov 1863):</strong>
+          <p>"...that this nation, under God, shall have a new birth of freedom — and that government of the people, by the people, for the people, shall not perish from the earth."</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════ SLIDE 14 — Life & Homefront ══════════════ -->
+  <section class="slide bg-sepia" data-index="13">
+    <div class="slide-accent-bar"></div>
+    <div class="slide-badge">Slide 14 / 20</div>
+    <div class="kicker">The Human Dimension</div>
+    <h2>Life on the Battlefield &amp; Home Front</h2>
+    <div class="content-grid cols-3" style="max-width:1050px;">
+      <div class="card">
+        <span class="card-icon">🏥</span>
+        <h3>Medicine &amp; Disease</h3>
+        <p>Two-thirds of all Civil War deaths were from <strong>disease</strong>. Dysentery, typhoid, and pneumonia killed more men than bullets. Clara Barton and Dorothea Dix revolutionized battlefield nursing.</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">📰</span>
+        <h3>A War Photographed</h3>
+        <p>Mathew Brady and Alexander Gardner brought the war to the American public through photographs — the first major conflict captured on camera. Images of the dead at Antietam shocked Northern cities.</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">🏭</span>
+        <h3>The Northern Home Front</h3>
+        <p>Women entered factories and took over farms. The 1863 New York City Draft Riots exposed class tensions. The National Banking Act standardized currency and financed the war effort.</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">🍞</span>
+        <h3>Confederate Hardships</h3>
+        <p>The Union blockade caused severe shortages. The Richmond Bread Riot (1863) saw hundreds of women break into stores. Inflation rendered Confederate currency nearly worthless by 1865.</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">✉️</span>
+        <h3>Letters Home</h3>
+        <p>Soldiers wrote millions of letters documenting their experiences. These primary sources remain among the most moving testimonies to the war's human cost and the bonds of family and friendship.</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">👩</span>
+        <h3>Women's Contributions</h3>
+        <p>Women on both sides served as nurses, spies, and factory workers. Some, like Sarah Emma Edmonds, disguised themselves as men to fight. The U.S. Sanitary Commission, largely led by women, saved thousands of lives.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════ SLIDE 15 — 1864 Campaigns ══════════════ -->
+  <section class="slide bg-dark-blue" data-index="14">
+    <div class="slide-accent-bar"></div>
+    <div class="slide-badge">Slide 15 / 20</div>
+    <div class="kicker">1864</div>
+    <h2>Grant vs. Lee — The Overland Campaign</h2>
+    <div class="split-layout">
+      <ul class="bullet-list">
+        <li><strong>Grant's Strategy:</strong> Relentless pressure on all fronts simultaneously — Lee could not shift troops to meet Union attacks.</li>
+        <li><strong>The Wilderness (May 5–7):</strong> Dense woods neutralized Union numerical advantage; 29,000 casualties. Unlike predecessors, Grant did not retreat.</li>
+        <li><strong>Spotsylvania (May 8–21) &amp; Cold Harbor (June 1–3):</strong> Brutal frontal assaults; Grant took heavy losses but kept advancing south.</li>
+        <li><strong>Petersburg Siege (June 1864 – April 1865):</strong> 9-month siege of Richmond's supply hub; trench warfare foreshadowed WWI.</li>
+        <li>Grant's <strong>Overland Campaign</strong> inflicted 60,000+ Union casualties — but Lee's army suffered proportionally worse, with no ability to replace losses.</li>
+        <li><strong>Sherman's Atlanta Campaign</strong> ran simultaneously — capture of Atlanta (Sept 1864) secured Lincoln's re-election.</li>
+      </ul>
+      <div class="visual-panel">
+        <div class="stat-grid">
+          <div class="stat-card">
+            <div class="stat-number">64K</div>
+            <div class="stat-label">Union Overland Losses</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">35K</div>
+            <div class="stat-label">Confederate Losses</div>
+          </div>
+        </div>
+        <div class="callout" style="margin-top:1rem;">
+          <strong>Grant's Philosophy:</strong>
+          <p>"Find out where your enemy is. Get at him as soon as you can. Strike at him as hard as you can and as often as you can, and keep moving on."</p>
+        </div>
+        <div class="callout" style="margin-top:.8rem;">
+          <strong>Election of 1864:</strong>
+          <p>Lincoln ran on a platform of war until victory. McClellan (Democrat) proposed a negotiated peace. Atlanta's fall in September swung Northern opinion — Lincoln won 55% of the popular vote.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════ SLIDE 16 — Sherman's March ══════════════ -->
+  <section class="slide bg-dark-green" data-index="15">
+    <div class="slide-accent-bar"></div>
+    <div class="slide-badge">Slide 16 / 20</div>
+    <div class="kicker">Total War</div>
+    <h2>Sherman's March to the Sea</h2>
+    <div class="split-layout">
+      <ul class="bullet-list">
+        <li>After capturing Atlanta (Sept 2, 1864), Sherman abandoned his supply lines and marched <strong>300 miles to Savannah</strong>, cutting a 60-mile-wide swath through Georgia.</li>
+        <li>Goal: <strong>Destroy the Confederacy's will and ability to fight</strong> — railroads, factories, food supplies, and civilian morale.</li>
+        <li>Sherman called it making Georgia "howl" — his army destroyed an estimated <strong>$100 million in Confederate property</strong>.</li>
+        <li>Savannah fell December 21, 1864 — Sherman famously offered it to Lincoln as a "Christmas gift."</li>
+        <li>The march continued through the Carolinas in early 1865, setting Columbia, SC on fire and destroying Confederate infrastructure.</li>
+        <li>Controversial legacy: Military historians credit Sherman with shortening the war; critics condemn the destruction of civilian property.</li>
+      </ul>
+      <div class="visual-panel">
+        <div class="map-box">
+          <svg viewBox="0 0 260 220" class="usa-map" aria-label="Map showing Sherman's March through Georgia">
+            <rect width="260" height="220" fill="#1a2e1a"/>
+            <!-- Georgia outline (simplified) -->
+            <path d="M60,40 L200,40 L210,120 L190,200 L70,200 L50,120 Z" fill="#2a3a2a" stroke="#4a6a4a" stroke-width="1.5"/>
+            <!-- Atlanta marker -->
+            <circle cx="120" cy="85" r="6" fill="#c43030" stroke="#ff6060" stroke-width="1.5"/>
+            <text x="130" y="89" fill="#ff8080" font-size="8" font-family="Arial">Atlanta</text>
+            <!-- Savannah marker -->
+            <circle cx="185" cy="180" r="6" fill="#4a70c8" stroke="#80a0ff" stroke-width="1.5"/>
+            <text x="150" y="184" fill="#80a0ff" font-size="8" font-family="Arial">Savannah</text>
+            <!-- March path -->
+            <path d="M120,85 Q140,110 155,140 Q165,160 185,180" fill="none" stroke="#c8a84b" stroke-width="3" stroke-dasharray="6,2" opacity=".85"/>
+            <!-- Swath width indicators -->
+            <line x1="105" y1="95" x2="165" y2="95" stroke="#c8a84b" stroke-width=".8" stroke-dasharray="3,2" opacity=".4"/>
+            <text x="130" y="108" fill="#c8a84b" font-size="6.5" font-family="Arial" text-anchor="middle">← 60 miles wide →</text>
+            <!-- North arrow -->
+            <text x="230" y="55" fill="#aaa" font-size="8" font-family="Arial">N↑</text>
+            <text x="100" y="32" fill="#aaa" font-size="8" font-family="Arial" text-anchor="middle">GEORGIA</text>
+          </svg>
+        </div>
+        <div class="callout">
+          <strong>Concept: Total War</strong>
+          <p>Sherman pioneered the idea that breaking an enemy population's will to fight was a legitimate military objective — a doctrine that influenced warfare through the 20th century.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════ SLIDE 17 — Appomattox ══════════════ -->
+  <section class="slide bg-sepia" data-index="16">
+    <div class="slide-accent-bar"></div>
+    <div class="slide-badge">Slide 17 / 20</div>
+    <div class="date-tag">April 9, 1865</div>
+    <div class="kicker">The War Ends</div>
+    <h2>Appomattox — "With Malice Toward None"</h2>
+    <div class="split-layout">
+      <ul class="bullet-list">
+        <li>After the fall of Petersburg and Richmond (April 2–3, 1865), Lee's Army of Northern Virginia was <strong>cut off and surrounded</strong>.</li>
+        <li>On April 9, Lee surrendered to Grant at the <strong>McLean House, Appomattox Court House, Virginia</strong>.</li>
+        <li>Grant's terms were generous: Confederate officers kept their sidearms; soldiers kept horses; all were paroled and sent home.</li>
+        <li>Lee's 28,000 remaining soldiers stacked their arms and flags — Union soldiers were ordered <strong>not to cheer</strong> out of respect.</li>
+        <li>Remaining Confederate forces surrendered over the following weeks; the war effectively ended by June 1865.</li>
+        <li>Lincoln was <strong>assassinated on April 14, 1865</strong> — just five days after Appomattox — by John Wilkes Booth at Ford's Theatre.</li>
+      </ul>
+      <div class="visual-panel">
+        <div class="quote-block" style="text-align:left; border-left:4px solid var(--gold); border-right:none; padding:1.2rem 1.5rem;">
+          <p class="quote-text" style="font-size:1rem;">"With malice toward none, with charity for all, with firmness in the right as God gives us to see the right, let us strive on to finish the work we are in; to bind up the nation's wounds..."</p>
+          <p class="quote-attr">— Lincoln's Second Inaugural Address, March 4, 1865</p>
+        </div>
+        <div class="callout" style="margin-top:1rem;">
+          <strong>Lincoln's Death:</strong>
+          <p>Booth, a Confederate sympathizer, hoped to reignite the war. Instead, Lincoln's martyrdom deepened Northern resolve for Reconstruction and made him a permanent national icon.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════ SLIDE 18 — Cost of the War ══════════════ -->
+  <section class="slide bg-dark-red" data-index="17">
+    <div class="slide-accent-bar"></div>
+    <div class="slide-badge">Slide 18 / 20</div>
+    <div class="kicker">The Human Cost</div>
+    <h2>Casualties &amp; the Cost of War</h2>
+    <div class="content-grid cols-2" style="max-width:1050px;">
+      <div>
+        <div class="stat-grid" style="grid-template-columns:1fr 1fr; margin-bottom:1.2rem;">
+          <div class="stat-card">
+            <div class="stat-number">620K+</div>
+            <div class="stat-label">Total Deaths (est.)</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">2–3%</div>
+            <div class="stat-label">U.S. Population Lost</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">~360K</div>
+            <div class="stat-label">Union Deaths</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">~260K</div>
+            <div class="stat-label">Confederate Deaths</div>
+          </div>
+        </div>
+        <div class="callout">
+          <strong>Modern Reassessment:</strong>
+          <p>Recent demographic research (Hacker, 2011) suggests the true death toll may have been <strong>620,000–850,000</strong> — far exceeding earlier estimates of 620,000. In today's terms, that would equal roughly <strong>7 million Americans</strong>.</p>
+        </div>
+      </div>
+      <div>
+        <div class="bar-chart">
+          <div style="font-size:.78rem; color:var(--gold); margin-bottom:.8rem; text-transform:uppercase; letter-spacing:.08em;">Causes of Death (Union Army)</div>
+          <div class="bar-row">
+            <span class="bar-label">Disease</span>
+            <div class="bar-track"><div class="bar-fill bar-neutral" style="width:67%"></div></div>
+            <span class="bar-value">67%</span>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label">Battle Wounds</span>
+            <div class="bar-track"><div class="bar-fill bar-union" style="width:28%"></div></div>
+            <span class="bar-value">28%</span>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label">Accidents/Other</span>
+            <div class="bar-track"><div class="bar-fill" style="width:5%; background:#666;"></div></div>
+            <span class="bar-value">5%</span>
+          </div>
+        </div>
+        <div class="callout" style="margin-top:1rem;">
+          <strong>Financial Cost:</strong>
+          <p>The Union spent approximately <strong>$3.4 billion</strong> (≈$80 billion today). Pensions and veterans' benefits cost hundreds of billions more across the following century.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════ SLIDE 19 — Reconstruction ══════════════ -->
+  <section class="slide bg-dark-green" data-index="18">
+    <div class="slide-accent-bar"></div>
+    <div class="slide-badge">Slide 19 / 20</div>
+    <div class="kicker">Aftermath</div>
+    <h2>Reconstruction (1865–1877)</h2>
+    <div class="split-layout">
+      <ul class="bullet-list">
+        <li><strong>Freedmen's Bureau (1865):</strong> Federal agency to assist formerly enslaved people — provided food, hospitals, schools, and helped negotiate labor contracts.</li>
+        <li><strong>Constitutional Amendments:</strong> 13th (abolished slavery, 1865), 14th (citizenship, 1868), 15th (Black male voting rights, 1870) — the "Reconstruction Amendments."</li>
+        <li><strong>Radical Reconstruction (1867–1871):</strong> Military occupation of the South; Black men voted and held office at all levels — 16 African Americans served in Congress.</li>
+        <li><strong>Backlash &amp; Redemption:</strong> The Ku Klux Klan and White League terrorized Black communities; federal enforcement faded; Southern Democrats "redeemed" state governments.</li>
+        <li><strong>Compromise of 1877:</strong> Hayes becomes president; federal troops withdrawn from the South — Reconstruction effectively ends.</li>
+        <li>The <strong>failures of Reconstruction</strong> left African Americans in the South under Jim Crow laws — a legacy that lasted until the Civil Rights Movement of the 1950s–60s.</li>
+      </ul>
+      <div class="visual-panel">
+        <div class="timeline" style="max-width:300px;">
+          <div class="tl-item">
+            <span class="tl-year">1865</span>
+            <div class="tl-dot"></div>
+            <span class="tl-text">13th Amendment abolishes slavery</span>
+          </div>
+          <div class="tl-item">
+            <span class="tl-year">1866</span>
+            <div class="tl-dot"></div>
+            <span class="tl-text">Civil Rights Act; Ku Klux Klan founded</span>
+          </div>
+          <div class="tl-item">
+            <span class="tl-year">1868</span>
+            <div class="tl-dot"></div>
+            <span class="tl-text">14th Amendment — equal citizenship</span>
+          </div>
+          <div class="tl-item">
+            <span class="tl-year">1870</span>
+            <div class="tl-dot"></div>
+            <span class="tl-text">15th Amendment — voting rights</span>
+          </div>
+          <div class="tl-item">
+            <span class="tl-year">1877</span>
+            <div class="tl-dot"></div>
+            <span class="tl-text">Reconstruction ends; "Redeemer" Democrats</span>
+          </div>
+          <div class="tl-item">
+            <span class="tl-year">1896</span>
+            <div class="tl-dot"></div>
+            <span class="tl-text">Plessy v. Ferguson — "separate but equal"</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════ SLIDE 20 — Legacy ══════════════ -->
+  <section class="slide bg-title" data-index="19">
+    <div class="slide-accent-bar"></div>
+    <div class="slide-badge">Slide 20 / 20</div>
+    <div class="kicker">Enduring Significance</div>
+    <h2>Legacy of the American Civil War</h2>
+    <div class="content-grid cols-3" style="max-width:1050px; margin-bottom:1.5rem;">
+      <div class="card">
+        <span class="card-icon">🇺🇸</span>
+        <h3>National Identity</h3>
+        <p>The war settled that the United States is an <em>indivisible nation</em>, not a compact of sovereign states. "The United States <em>is</em>" replaced "The United States <em>are</em>."</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">⚖️</span>
+        <h3>Abolition of Slavery</h3>
+        <p>The 13th Amendment permanently ended the institution of slavery — the most profound legal transformation in American history, though full equality remained elusive for a century.</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">🏛️</span>
+        <h3>Federal Power</h3>
+        <p>The war dramatically expanded the power of the federal government relative to the states — shaping American governance, taxation, and civil rights law ever since.</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">💭</span>
+        <h3>Memory &amp; Myth</h3>
+        <p>The "Lost Cause" mythology sanitized the Confederacy and delayed honest reckoning with slavery. The ongoing debate over Confederate monuments reflects this unresolved history.</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">✊</span>
+        <h3>Civil Rights Movement</h3>
+        <p>The unfulfilled promises of Reconstruction set the stage for the Civil Rights struggle of the 1950s–60s — the "Second Reconstruction" that finally enforced the 14th and 15th Amendments.</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">🌍</span>
+        <h3>Global Impact</h3>
+        <p>The war demonstrated that a democracy could survive a major internal conflict. Its outcome influenced abolition movements worldwide and the development of modern nationalism.</p>
+      </div>
+    </div>
+    <div class="quote-block" style="padding:1rem 2rem;">
+      <p class="quote-text" style="font-size:.95rem;">"Both parties deprecated war; but one of them would make war rather than let the nation survive; and the other would accept war rather than let it perish."</p>
+      <p class="quote-attr">— Lincoln's Second Inaugural Address, 1865</p>
+    </div>
+  </section>
+
+</div><!-- /presentation -->
+
+<!-- Progress Bar -->
+<div id="progress-bar"></div>
+
+<!-- Navigation Controls -->
+<nav id="nav-controls" aria-label="Slide navigation">
+  <button class="nav-btn" id="prev-btn" aria-label="Previous slide" disabled>◀</button>
+  <span id="slide-counter" aria-live="polite">1 / 20</span>
+  <button class="nav-btn" id="next-btn" aria-label="Next slide">▶</button>
+</nav>
+
+<div id="keyboard-hint">← → Arrow Keys &nbsp;·&nbsp; Space: Next</div>
+
+<script>
+(function () {
+  'use strict';
+
+  const slides       = Array.from(document.querySelectorAll('.slide'));
+  const totalSlides  = slides.length;
+  const prevBtn      = document.getElementById('prev-btn');
+  const nextBtn      = document.getElementById('next-btn');
+  const counter      = document.getElementById('slide-counter');
+  const progressBar  = document.getElementById('progress-bar');
+  const overviewBtn  = document.getElementById('overview-btn');
+  const overviewPanel= document.getElementById('overview-panel');
+  const overviewClose= document.getElementById('overview-close');
+  const tocGrid      = document.getElementById('toc-grid');
+
+  let current = 0;
+  let isAnimating = false;
+
+  /* ── Slide Titles for TOC ─────────────────────────── */
+  const slideTitles = [
+    'The American Civil War — Introduction',
+    'What We Will Cover',
+    'A House Divided — Background & Causes',
+    'The Institution of Slavery',
+    'The Road to Secession',
+    'Key Figures of the War',
+    'Fort Sumter — The First Shots',
+    'Mobilization — Both Sides Prepare',
+    'The War in the West',
+    'Battle of Antietam — The Bloodiest Day',
+    'The Emancipation Proclamation',
+    'The Fight for Freedom — USCT',
+    'Battle of Gettysburg',
+    'Life on the Battlefield & Home Front',
+    'Grant vs. Lee — The Overland Campaign',
+    "Sherman's March to the Sea",
+    'Appomattox — The War Ends',
+    'Casualties & the Cost of War',
+    'Reconstruction (1865–1877)',
+    'Legacy of the Civil War',
+  ];
+
+  /* ── Build TOC ────────────────────────────────────── */
+  slideTitles.forEach(function (title, i) {
+    var item = document.createElement('div');
+    item.className = 'toc-item';
+    item.setAttribute('role', 'button');
+    item.setAttribute('tabindex', '0');
+    item.setAttribute('aria-label', 'Go to slide ' + (i + 1) + ': ' + title);
+    item.innerHTML =
+      '<span class="toc-num">' + (i + 1).toString().padStart(2, '0') + '</span>' +
+      '<span class="toc-title">' + title + '</span>';
+    item.addEventListener('click', function () { goTo(i); closeOverview(); });
+    item.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); goTo(i); closeOverview(); }
+    });
+    tocGrid.appendChild(item);
+  });
+
+  /* ── Navigation ───────────────────────────────────── */
+  function goTo(index) {
+    if (isAnimating || index === current) return;
+    isAnimating = true;
+
+    var direction = index > current ? 'forward' : 'backward';
+    var prev = current;
+    current = index;
+
+    slides[prev].classList.add('exit-left');
+    slides[prev].classList.remove('active');
+
+    // Small delay to allow exit animation start
+    setTimeout(function () {
+      slides[prev].classList.remove('exit-left');
+      slides[current].classList.add('active');
+      setTimeout(function () { isAnimating = false; }, 600);
+    }, 50);
+
+    updateUI();
+  }
+
+  function goNext() { if (current < totalSlides - 1) goTo(current + 1); }
+  function goPrev() { if (current > 0) goTo(current - 1); }
+
+  function updateUI() {
+    counter.textContent = (current + 1) + ' / ' + totalSlides;
+    progressBar.style.width = ((current + 1) / totalSlides * 100) + '%';
+    prevBtn.disabled = current === 0;
+    nextBtn.disabled = current === totalSlides - 1;
+    // Update badge aria-live
+    document.title = 'Civil War Lecture — Slide ' + (current + 1) + ': ' + slideTitles[current];
+  }
+
+  /* ── Event Listeners ──────────────────────────────── */
+  prevBtn.addEventListener('click', goPrev);
+  nextBtn.addEventListener('click', goNext);
+
+  document.addEventListener('keydown', function (e) {
+    if (overviewPanel.classList.contains('open')) {
+      if (e.key === 'Escape') closeOverview();
+      return;
+    }
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ') {
+      e.preventDefault(); goNext();
+    } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+      e.preventDefault(); goPrev();
+    } else if (e.key === 'f' || e.key === 'F') {
+      toggleFullscreen();
+    } else if (e.key === 'o' || e.key === 'O') {
+      toggleOverview();
+    }
+  });
+
+  /* ── Touch / Swipe ────────────────────────────────── */
+  var touchStartX = 0;
+  var touchStartY = 0;
+
+  document.addEventListener('touchstart', function (e) {
+    touchStartX = e.touches[0].clientX;
+    touchStartY = e.touches[0].clientY;
+  }, { passive: true });
+
+  document.addEventListener('touchend', function (e) {
+    var dx = e.changedTouches[0].clientX - touchStartX;
+    var dy = e.changedTouches[0].clientY - touchStartY;
+    if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 50) {
+      if (dx < 0) goNext();
+      else goPrev();
+    }
+  }, { passive: true });
+
+  /* ── Overview Panel ───────────────────────────────── */
+  function openOverview() {
+    overviewPanel.classList.add('open');
+    overviewPanel.style.display = 'flex';
+    overviewClose.focus();
+  }
+  function closeOverview() {
+    overviewPanel.classList.remove('open');
+    overviewPanel.style.display = '';
+    overviewBtn.focus();
+  }
+  function toggleOverview() {
+    if (overviewPanel.classList.contains('open')) closeOverview();
+    else openOverview();
+  }
+
+  overviewBtn.addEventListener('click', openOverview);
+  overviewClose.addEventListener('click', closeOverview);
+
+  /* ── Fullscreen ───────────────────────────────────── */
+  function toggleFullscreen() {
+    if (!document.fullscreenElement) {
+      document.documentElement.requestFullscreen().catch(function () {});
+    } else {
+      document.exitFullscreen().catch(function () {});
+    }
+  }
+
+  /* ── Initial UI State ─────────────────────────────── */
+  updateUI();
+
+})();
+</script>
+</body>
+</html>
